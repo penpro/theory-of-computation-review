@@ -121,6 +121,18 @@ These check the schema, answer ranges, balanced math delimiters, and (using the
 bundled KaTeX) that every formula actually parses. `node tools/sim.js` runs the
 scheduler/mastery/gating unit tests.
 
+### Publishing (GitHub Pages)
+
+Keep the empty `.nojekyll` file in the repo root. Without it GitHub Pages runs
+Jekyll, which silently drops every path starting with `_` — including
+`js/*/_registry.js` — and the live app opens with no questions. Before pushing,
+and again once Pages has rebuilt:
+
+```
+node tools/check-site.js                                                      # before pushing
+node tools/check-site.js https://penpro.github.io/theory-of-computation-review/   # after Pages rebuilds
+```
+
 *Question bank drafted from the Sipser text and your exam materials. If any
 keyed answer looks wrong, tell me the question and I'll fix it.*
 
